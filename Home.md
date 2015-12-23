@@ -14,3 +14,28 @@
 * add something to assert search state is clean at start (given assumption of clearing post search for speed)
 * "WeightFactor - Determines how we interpolate the score between middlegame and endgame values. A lower value will cause the endgame score to be considered more important for the same material combination." same position not mat combo?
 * Add hashfull and cpuload output, will be useful for ensuring hash pressure testing, for example. how to compute hashfull?
+
+## History Heuristic
+try only updating if cutoff? (i.e. score>=beta, not just for any best move)
+
+also both fruit and stockfish seem to decrement history entries for quiet moves
+which were not the best
+
+stockfish does the following:
+```
+// Quiet best move: update history
+    if (    bestValue >= beta
+        && !pos.capture_or_promotion(bestMove)
+        && !inCheck)
+    {
+        // Increase history value of the cut-off move and decrease all the other
+        // played non-capture moves.
+        Value bonus = Value(int(depth) * int(depth));
+        History.update(pos.moved_piece(bestMove), to_sq(bestMove), bonus);
+        for (int i = 0; i < quietCount - 1; ++i)
+        {
+            Move m = quietsSearched[i];
+            History.update(pos.moved_piece(m), to_sq(m), -bonus);
+        }
+    }
+```
