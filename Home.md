@@ -20,6 +20,10 @@
 * attract kings to passed pawns - or square infront perhaps (good to block opponent pawn, and also good to lead own pawn to promotion)
 * mirroring and flipping to test eval
 * connnected rook eval
+* method of presorting moves might not be good - could try instead just picking best move each time
+* could use git commit hooks to reduce work needed
+    * pre commit could test debug version for errors and also node count on a benchmark (like stockfish does)
+    * post commit could add to list of engines and begin testing
 
 ## History Heuristic
 try only updating if cutoff? (i.e. score>=beta, not just for any best move)
