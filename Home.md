@@ -27,6 +27,8 @@
 * lmr reductions
 * delta pruning
 * better passed pawn evaluation: things like major behind, blocked, unstoppable etc
+* king and pawn endgame mattype (special case not including kpvk). Could handle things like things like pawn races.
+* special eval case for KPvKP - can use knowledge we have from KPvK bitbase like how stockfish does?
 
 ## History Heuristic
 try only updating if cutoff? (i.e. score>=beta, not just for any best move)
