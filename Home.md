@@ -24,6 +24,9 @@
 * could use git commit hooks to reduce work needed
     * pre commit could test debug version for errors and also node count on a benchmark (like stockfish does)
     * post commit could add to list of engines and begin testing
+* lmr reductions
+* delta pruning
+* better passed pawn evaluation: things like major behind, blocked, unstoppable etc
 
 ## History Heuristic
 try only updating if cutoff? (i.e. score>=beta, not just for any best move)
