@@ -14,6 +14,12 @@
 * add something to assert search state is clean at start (given assumption of clearing post search for speed)
 * "WeightFactor - Determines how we interpolate the score between middlegame and endgame values. A lower value will cause the endgame score to be considered more important for the same material combination." same position not mat combo?
 * Add hashfull and cpuload output, will be useful for ensuring hash pressure testing, for example. how to compute hashfull?
+* aligned malloc for e.g. htable_t
+* interior recog could have unit tests which compare against tablebase for correctness. can simply loop over ALL positions (e.g. KPvK only at most 64*63*62*2 positions)
+* SEE for qsearch to either order or prune captures
+* attract kings to passed pawns - or square infront perhaps (good to block opponent pawn, and also good to lead own pawn to promotion)
+* mirroring and flipping to test eval
+* connnected rook eval
 
 ## History Heuristic
 try only updating if cutoff? (i.e. score>=beta, not just for any best move)
