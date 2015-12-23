@@ -29,6 +29,8 @@
 * better passed pawn evaluation: things like major behind, blocked, unstoppable etc
 * king and pawn endgame mattype (special case not including kpvk). Could handle things like things like pawn races.
 * special eval case for KPvKP - can use knowledge we have from KPvK bitbase like how stockfish does?
+* collect stats about most common piece configurations in endgames (over many games and opponents). Can then focus on improving eval for most common.
+* gcc vector extensions - for eval can keep mg/eg pair in one of these
 
 ## History Heuristic
 try only updating if cutoff? (i.e. score>=beta, not just for any best move)
