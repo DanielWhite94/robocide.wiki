@@ -56,3 +56,6 @@ stockfish does the following:
         }
     }
 ```
+
+# Debugging in Cutechess
+allows asserts to be shown: dup2(fileno(stdout), fileno(stderr));
