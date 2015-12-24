@@ -1,6 +1,7 @@
 # TODOs
 ## General
-* Test effectiveness of different testing methods on known/control improvements. E.g. guantlets vs new-old
+* could extract search interior recognisers into own file.
+* Test effectiveness of different testing methods on known/control improvements. E.g. gauntlets vs new-old
 * Tidy up project: files and file structure, todo list, stashes
 * dist testing/tuning: each instance of 'tester/worker' only uses 1 core, simply run multiply copies on same machine to use multiple cores
 * look over other structs that can be packed better
