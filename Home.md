@@ -31,6 +31,15 @@
 * special eval case for KPvKP - can use knowledge we have from KPvK bitbase like how stockfish does?
 * collect stats about most common piece configurations in endgames (over many games and opponents). Can then focus on improving eval for most common.
 * gcc vector extensions - for eval can keep mg/eg pair in one of these
+* typedef struct { Score min, max; } Window, which things such as nodes would use.
+    * windowClip(Window *window, Score score, Bound bound) function - which would tighten a bound if possible. Would be used as:
+        * if (isdeaddrawrecog()) windowClip(window, ScoreDraw, BoundExact);
+        * if (isblockedrecog()) windowClip(window, ScoreDraw, BoundLower);
+    * bool windowCutoff(window) -
+    * Score windowGetScore(Window *window)
+    * Bound windowGetBound(Window *window)
+	* void windowInf(Window *window) - makes a window with bound type none and +-inf for alpha/beta
+    * void windowNegate(Window *window) - for passing to other side to move in the search
 
 ## History Heuristic
 try only updating if cutoff? (i.e. score>=beta, not just for any best move)
