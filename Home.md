@@ -79,3 +79,19 @@ stockfish does the following:
 
 # Debugging in Cutechess
 allows asserts to be shown: dup2(fileno(stdout), fileno(stderr));
+
+# Chess960 Support
+* UCI option: UCI_Chess960 (boolean)
+* Castling:
+    * Sent in the form king "takes" own rook (e.g. e1h1 for the white short castle move in the normal chess start position).
+    * Castling rights are specified with the letter of the castle rook's line, upper case letters for white and lower case letters for black. E.g. standard position would be: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w AHah - 0 1.
+    * Also should probably internally store castling moves as king takes rook. Move needs updating to reflect this and also anything which uses it (such as generating and making moves). Also want to make sure this doesn't get confused with a genuine capture (e.g. in qsearch).
+    * Rules:
+        * After a-side castling, the king finishes on the c-file (c1 for White, c8 for Black) and the a-side rook finishes on the d-file (d1 for White, d8 for Black).
+        * After h-side castling, the king finishes the g-file and the h-side rook finishes on the f-file
+        * The king and the castling rook must not have previously moved, including having castled.
+        * No square between the king's initial and final squares (and including them) may be under attack by an enemy piece.
+        * All squares between the king's initial and final squares (including the final square), and all squares between the rook's initial and final squares (including the final square), must be vacant except for the king and castling rook.
+    * Will need to change how we update castling rights and isxstmincheck() will require testing a different bitboard span.
+* Input/output with gui (e.g. movetostr and strtomove) needs changing. These depend on whether UCI_Chess960 is true or false.
+
