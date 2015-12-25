@@ -1,9 +1,10 @@
 # TODOs
 ## General
+* Safe mobility - only count squares which are safe, e.g. don't count places where a knight would be attacked by an opp pawn. This might help to detect trapped pieces, especially if use a non-linear scale (so difference between 0 and 1 or 2 safe squares is much larger than the difference between say 8 and 9 safe squares).
 * could extract search interior recognisers into own file.
 * Test effectiveness of different testing methods on known/control improvements. E.g. gauntlets vs new-old
 * Tidy up project: files and file structure, todo list, stashes
-* dist testing/tuning: each instance of 'tester/worker' only uses 1 core, simply run multiply copies on same machine to use multiple cores
+* dist testing/tuning: each instance of 'tester/worker' only uses 1 core, simply run multiple copies on same machine to use multiple cores
 * look over other structs that can be packed better
 * maybe worth looking over arrays etc seeing if any can be easily removed to lower cache usage
 * should SqNB be declared later in enum, so gets value 128?
