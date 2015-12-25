@@ -1,5 +1,13 @@
 # TODOs
 ## General
+* Supporting gaviota tables wouldn't be too hard - could probably stick them in easywin range (+eval to help progress). Nalmov also easy, can just map directly to mates/draws. Trick is when to use which tables, leaves, pv, root etc.
+* Allow tuning check extension from uci (and any other search options we've missed).
+* Think about fractional plies - would allow finer tuning of extensions/reductions. Needs thought as to how will be stored in TT.
+* Consider adding pawn to 7th/promotion extension.
+* Specialised popcount routines for certain numbers of bits or certain patterns, e.g:
+    * only a single file/rank set - popcountrank() and popcountfile(). Something like popcountrank(set, r) { return popcount8(set>>(8*r)); }.
+    * popcountn(), where n=8,16,32,64 is the maximum number of bits which can be ever be set.
+* Use builtins such as popcount and bitscan.
 * Safe mobility - only count squares which are safe, e.g. don't count places where a knight would be attacked by an opp pawn. This might help to detect trapped pieces, especially if use a non-linear scale (so difference between 0 and 1 or 2 safe squares is much larger than the difference between say 8 and 9 safe squares).
 * could extract search interior recognisers into own file.
 * Test effectiveness of different testing methods on known/control improvements. E.g. gauntlets vs new-old
