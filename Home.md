@@ -1,5 +1,6 @@
 # TODOs
 ## General
+* Think about setting node->bound if mate distance pruning does not cutoff (but still improves alpha or beta).
 * Give a bonus for kings having castling rights? Think of as a form of mobility.
 * So called 'elephantis' effect, where e.g. 7 knights beat 3 queens, even though naive material counts would suggest otherwise 7N=22.75, 3Q=30.00.
 * Supporting gaviota tables wouldn't be too hard - could probably stick them in easywin range (+eval to help progress). Nalmov also easy, can just map directly to mates/draws. Trick is when to use which tables, leaves, pv, root etc.
