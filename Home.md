@@ -1,5 +1,8 @@
 # TODOs
 ## General
+* Focus on reducing overheads when searching (i.e. check whole path from receiving 'go' command to printing the result). Will help in super fast games.
+* timer_create() and related functions might be worth looking into. Can get a signal/callback when timer expires, might be easier than testing
+each node. If not timer_create stuff try clock_gettime, probably with CLOCK_MONOTONIC_RAW.
 * Think about setting node->bound if mate distance pruning does not cutoff (but still improves alpha or beta).
 * Give a bonus for kings having castling rights? Think of as a form of mobility.
 * So called 'elephantis' effect, where e.g. 7 knights beat 3 queens, even though naive material counts would suggest otherwise 7N=22.75, 3Q=30.00.
