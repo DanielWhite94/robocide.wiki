@@ -16,21 +16,17 @@ each node. If not timer_create stuff try clock_gettime, probably with CLOCK_MONO
 * Safe mobility - only count squares which are safe, e.g. don't count places where a knight would be attacked by an opp pawn. This might help to detect trapped pieces, especially if use a non-linear scale (so difference between 0 and 1 or 2 safe squares is much larger than the difference between say 8 and 9 safe squares).
 * could extract search interior recognisers into own file.
 * Test effectiveness of different testing methods on known/control improvements. E.g. gauntlets vs new-old
-* Tidy up project: files and file structure, todo list, stashes
-* dist testing/tuning: each instance of 'tester/worker' only uses 1 core, simply run multiple copies on same machine to use multiple cores
 * look over other structs that can be packed better
 * maybe worth looking over arrays etc seeing if any can be easily removed to lower cache usage
 * slightly change uci module structure. rather than uciLoop calling uciQuit, instead call uciQuit specifically in main loop. this way could (if desired) call uciLoop again after first run.
 * search.c: searchInteriorRecog: instead of switch statement over mattype, instead use functors and can then just do if (functor!=NULL && functor())
 * do we not simply play a move immediately if only one? (and not infinite or w/e). only reason not to is if pondering to obtain a (good) ponder move
 * aspiration windows
-* test if true internal iterative deepening is any better than recursive solution
 * add something to assert search state is clean at start (given assumption of clearing post search for speed)
 * "WeightFactor - Determines how we interpolate the score between middlegame and endgame values. A lower value will cause the endgame score to be considered more important for the same material combination." same position not mat combo?
 * Add hashfull and cpuload output, will be useful for ensuring hash pressure testing, for example. how to compute hashfull?
 * aligned malloc for e.g. htable_t
 * interior recog could have unit tests which compare against tablebase for correctness. can simply loop over ALL positions (e.g. KPvK only at most 64*63*62*2 positions)
-* SEE for qsearch to either order or prune captures
 * attract kings to passed pawns - or square infront perhaps (good to block opponent pawn, and also good to lead own pawn to promotion)
 * mirroring and flipping to test eval
 * connnected rook eval
