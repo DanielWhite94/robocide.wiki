@@ -1,5 +1,6 @@
 # TODOs
 ## General
+* const global CastRights variable which can be indexed by colour and side (e.g. CastRightsK[colour], CastRightsKQ[colour] etc)
 * timer_create() and related functions might be worth looking into. Can get a signal/callback when timer expires, might be easier than testing
 each node. If not timer_create stuff try clock_gettime, probably with CLOCK_MONOTONIC_RAW.
 * Think about setting node->bound if mate distance pruning does not cutoff (but still improves alpha or beta).
