@@ -18,13 +18,9 @@ each node. If not timer_create stuff try clock_gettime, probably with CLOCK_MONO
 * search.c: searchInteriorRecog: instead of switch statement over mattype, instead use functors and can then just do if (functor!=NULL && functor())
 * do we not simply play a move immediately if only one? (and not infinite or w/e). only reason not to is if pondering to obtain a (good) ponder move
 * aspiration windows
-* add something to assert search state is clean at start (given assumption of clearing post search for speed)
 * "WeightFactor - Determines how we interpolate the score between middlegame and endgame values. A lower value will cause the endgame score to be considered more important for the same material combination." same position not mat combo?
-* Add hashfull and cpuload output, will be useful for ensuring hash pressure testing, for example. how to compute hashfull?
 * aligned malloc for e.g. htable_t
-* interior recog could have unit tests which compare against tablebase for correctness. can simply loop over ALL positions (e.g. KPvK only at most 64*63*62*2 positions)
 * attract kings to passed pawns - or square infront perhaps (good to block opponent pawn, and also good to lead own pawn to promotion)
-* mirroring and flipping to test eval
 * connnected rook eval
 * method of presorting moves might not be good - could try instead just picking best move each time
 * could use git commit hooks to reduce work needed
@@ -37,15 +33,6 @@ each node. If not timer_create stuff try clock_gettime, probably with CLOCK_MONO
 * special eval case for KPvKP - can use knowledge we have from KPvK bitbase like how stockfish does?
 * collect stats about most common piece configurations in endgames (over many games and opponents). Can then focus on improving eval for most common.
 * gcc vector extensions - for eval can keep mg/eg pair in one of these
-* typedef struct { Score min, max; } Window, which things such as nodes would use.
-    * windowClip(Window *window, Score score, Bound bound) function - which would tighten a bound if possible. Would be used as:
-        * if (isdeaddrawrecog()) windowClip(window, ScoreDraw, BoundExact);
-        * if (isblockedrecog()) windowClip(window, ScoreDraw, BoundLower);
-    * bool windowCutoff(window) -
-    * Score windowGetScore(Window *window)
-    * Bound windowGetBound(Window *window)
-	* void windowInf(Window *window) - makes a window with bound type none and +-inf for alpha/beta
-    * void windowNegate(Window *window) - for passing to other side to move in the search
 
 ## History Heuristic
 try only updating if cutoff? (i.e. score>=beta, not just for any best move)
