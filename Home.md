@@ -63,7 +63,6 @@ stockfish does the following:
 allows asserts to be shown: dup2(fileno(stdout), fileno(stderr));
 
 # Chess960 Support
-* UCI option: UCI_Chess960 (boolean)
 * Castling:
     * Sent in the form king "takes" own rook (e.g. e1h1 for the white short castle move in the normal chess start position).
     * Castling rights are specified with the letter of the castle rook's line, upper case letters for white and lower case letters for black. E.g. standard position would be: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w AHah - 0 1.
