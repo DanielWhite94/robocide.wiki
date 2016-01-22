@@ -76,3 +76,7 @@ allows asserts to be shown: dup2(fileno(stdout), fileno(stderr));
     * Will need to change how we update castling rights and isxstmincheck() will require testing a different bitboard span.
 * Input/output with gui (e.g. movetostr and strtomove) needs changing. These depend on whether UCI_Chess960 is true or false.
 
+# Misc
+* under promotion to bishop of same colour test position:5k2/8/8/3R4/6K1/8/3b2pP/8 w - - 0 1
+    * critical position?: 8/8/3k4/8/8/7K/6pP/4b3 b - - 1 4
+* like coloured bishops vs pawn mate in 7: 7k/7p/7B/8/2K4B/8/8/8 w - - 0 1;
