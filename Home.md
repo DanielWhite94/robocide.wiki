@@ -26,7 +26,6 @@ each node. If not timer_create stuff try clock_gettime, probably with CLOCK_MONO
 * could use git commit hooks to reduce work needed
     * pre commit could test debug version for errors and also node count on a benchmark (like stockfish does)
     * post commit could add to list of engines and begin testing
-* lmr reductions
 * delta pruning
 * better passed pawn evaluation: things like major behind, blocked, unstoppable etc
 * king and pawn endgame mattype (special case not including kpvk). Could handle things like things like pawn races.
