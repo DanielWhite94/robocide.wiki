@@ -15,7 +15,6 @@ each node. If not timer_create stuff try clock_gettime, probably with CLOCK_MONO
 * maybe worth looking over arrays etc seeing if any can be easily removed to lower cache usage
 * slightly change uci module structure. rather than uciLoop calling uciQuit, instead call uciQuit specifically in main loop. this way could (if desired) call uciLoop again after first run.
 * search.c: searchInteriorRecog: instead of switch statement over mattype, instead use functors and can then just do if (functor!=NULL && functor())
-* do we not simply play a move immediately if only one? (and not infinite or w/e). only reason not to is if pondering to obtain a (good) ponder move
 * aspiration windows
 * "WeightFactor - Determines how we interpolate the score between middlegame and endgame values. A lower value will cause the endgame score to be considered more important for the same material combination." same position not mat combo?
 * aligned malloc for e.g. htable_t
